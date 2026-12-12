@@ -1,0 +1,27 @@
+name: Godot project check
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  headless-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.3
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
+          unzip -q Godot_v4.3-stable_linux.x86_64.zip
+          chmod +x Godot_v4.3-stable_linux.x86_64
+
+      - name: Import project and check scripts
+        run: ./Godot_v4.3-stable_linux.x86_64 --headless --editor --path . --quit
+
+      - name: Launch game headlessly
+        run: ./Godot_v4.3-stable_linux.x86_64 --headless --path . --quit-after 300
