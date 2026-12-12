@@ -6,6 +6,27 @@ extends CharacterBody2D
 var facing := Vector2.DOWN
 var walking := false
 
+func _ready() -> void:
+    _register_controls()
+
+func _register_controls() -> void:
+    _add_key_action("move_up", KEY_W)
+    _add_key_action("move_up", KEY_UP)
+    _add_key_action("move_down", KEY_S)
+    _add_key_action("move_down", KEY_DOWN)
+    _add_key_action("move_left", KEY_A)
+    _add_key_action("move_left", KEY_LEFT)
+    _add_key_action("move_right", KEY_D)
+    _add_key_action("move_right", KEY_RIGHT)
+
+func _add_key_action(action_name: String, key: Key) -> void:
+    if not InputMap.has_action(action_name):
+        InputMap.add_action(action_name)
+    var event := InputEventKey.new()
+    event.keycode = key
+    if not InputMap.action_has_event(action_name, event):
+        InputMap.action_add_event(action_name, event)
+
 func _physics_process(_delta: float) -> void:
     var direction := Vector2.ZERO
     direction.x = Input.get_axis("move_left", "move_right")
@@ -23,8 +44,8 @@ func _physics_process(_delta: float) -> void:
     queue_redraw()
 
 func _draw() -> void:
-    # Shadow
-    draw_ellipse(Vector2(0, 7), Vector2(9, 4), Color(0.08, 0.09, 0.10, 0.35))
+    # Pixel-art shadow
+    draw_circle(Vector2(0, 7), 7.0, Color(0.08, 0.09, 0.10, 0.35))
     # Legs
     var step := 2.0 if walking and Engine.get_physics_frames() % 16 < 8 else 0.0
     draw_rect(Rect2(Vector2(-6, 1 + step), Vector2(5, 7)), Color("#26364a"))
