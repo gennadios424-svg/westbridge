@@ -110,7 +110,7 @@ func _spawn_player() -> void:
     player = PLAYER_SCENE.instantiate()
     player.position = Vector2(470, 430)
     add_child(player)
-    player.interaction_text.connect(_show_dialogue)
+    player.connect("interaction_text", _show_dialogue)
 
 func _spawn_pedestrians() -> void:
     var names := [
@@ -125,7 +125,7 @@ func _spawn_pedestrians() -> void:
     for i in range(positions.size()):
         var npc = PEDESTRIAN_SCENE.instantiate()
         npc.position = positions[i]
-        npc.character_name = names[i]
+        npc.set("character_name", names[i])
         add_child(npc)
 
 func _build_hud() -> void:
