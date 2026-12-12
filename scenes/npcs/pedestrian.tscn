@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/npc/pedestrian.gd" id="1"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_pedestrian"]
+[sub_resource type="CircleShape2D" id="PedestrianShape"]
 radius = 5.0
 
 [node name="Pedestrian" type="CharacterBody2D"]
@@ -12,4 +12,4 @@ script = ExtResource("1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, 1)
-shape = SubResource("CircleShape2D_pedestrian")
+shape = SubResource("PedestrianShape")
